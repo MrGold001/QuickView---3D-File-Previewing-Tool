@@ -47,6 +47,15 @@ Use **Space** to toggle preview, **←** and **→** to switch files, **/** for 
 
 Choose **Settings → Appearance → Interface size** for larger controls and text. Choose **Settings → General → Install QuickLook** for home screen or desktop installation instructions. Supported browsers can open the installed app offline after the first load.
 
+## Edit with ChatGPT or Claude
+
+1. Open a model with confirmed source units. Choose **Ask AI**, select **ChatGPT** or **Claude**, and pick **Edit model placement or scale**.
+2. Describe the change, copy the prompt, and open the assistant. Paste the prompt into your chat.
+3. Paste the JSON reply into QuickLook and choose **Review edit** to check the resulting dimensions, position, rotation, scale, and build-volume fit.
+4. Choose **Apply edit** to update the preview. Use **Undo** to revert it or export a modified copy.
+
+The assistant can suggest rotation, movement, uniform scaling and dropping to the build plate. QuickLook applies the approved changes locally. Your model file stays on your device.
+
 ## Data and privacy
 
 QuickLook processes models locally. Recent models and preferences are stored in the browser. The **Ask AI** tool lets you review and copy a text prompt before opening a provider. Sharing the prompt is a separate choice. On installations with the production Worker, **Send crash reports** in General settings controls whether QuickLook submits error categories and bundled code locations. The report payload contains no model files, filenames, account identifiers or cookies.

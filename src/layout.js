@@ -150,15 +150,7 @@ export const layout = `
               <div id="readiness-status" class="readiness-status" aria-live="polite"></div>
               ${preflightQuickActions}
             </details>
-            <details class="section" open>
-              <summary>Model information ${icon('chevron-down', 14)}</summary>
-              <div id="model-information"></div>
-            </details>
-            <details class="section" open>
-              <summary>Geometry ${icon('chevron-down', 14)}</summary>
-              <div id="geometry-status" aria-live="polite"></div>
-            </details>
-            <details class="section" open>
+            <details class="section" id="build-volume-details" open>
               <summary>Build volume ${icon('chevron-down', 14)}</summary>
               <div class="printer">
                 <div class="printer-icon">${icon('box', 18)}</div>
@@ -194,6 +186,14 @@ export const layout = `
                   </div>
                 </form>
               </details>
+            </details>
+            <details class="section" open>
+              <summary>Model information ${icon('chevron-down', 14)}</summary>
+              <div id="model-information"></div>
+            </details>
+            <details class="section" open>
+              <summary>Geometry ${icon('chevron-down', 14)}</summary>
+              <div id="geometry-status" aria-live="polite"></div>
             </details>
             ${measurementHistoryMarkup}
             ${materialMarkup}
@@ -243,7 +243,7 @@ export const layout = `
   </dialog>
   <dialog class="handoff-dialog studio-dialog" id="ai-dialog" aria-labelledby="ai-title">
     <div class="studio-heading"><div class="settings-title"><span class="settings-icon">${icon('chat', 20)}</span><h2 id="ai-title">Ask AI</h2></div><button type="button" class="icon-button" data-studio-close aria-label="Close AI help">${icon('x', 17)}</button></div>
-    <p>Review the question and paste it into the assistant you choose. Your model stays on this device.</p>
+    <p>Open ChatGPT, Claude, or another assistant and paste the prompt. QuickLook keeps the model file on this device.</p>
     <label class="ai-field" for="ai-provider">AI assistant</label>
     <select id="ai-provider">
       ${Object.entries(aiProviders).map(([id, provider]) => `<option value="${id}">${provider.name}</option>`).join('')}
@@ -253,14 +253,29 @@ export const layout = `
       <option value="readiness">Understand print readiness</option>
       <option value="scale">Check scale and printer fit</option>
       <option value="handoff">Prepare for Bambu Studio</option>
+      <option value="edit">Edit model placement or scale</option>
     </select>
-    <label class="ai-field" for="ai-question">Question to copy</label>
+    <div id="ai-edit-request" hidden>
+      <label class="ai-field" for="ai-request">What should change?</label>
+      <textarea id="ai-request" rows="2" maxlength="800" placeholder="Rotate 90° around Z and drop onto the plate"></textarea>
+    </div>
+    <label class="ai-field" for="ai-question">Prompt to copy</label>
     <textarea id="ai-question" rows="7" readonly spellcheck="false"></textarea>
     <p class="studio-note" id="ai-status" role="status" hidden></p>
     <div class="studio-footer ai-actions">
-      <button type="button" class="button" data-action="copy-ai">${icon('copy', 15)} Copy question</button>
+      <button type="button" class="button" data-action="copy-ai">${icon('copy', 15)} Copy prompt</button>
       <a class="button primary" id="ai-launch" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span id="ai-launch-label">Open ChatGPT</span> ${icon('external', 14)}</a>
     </div>
+    <details class="ai-edit" id="ai-edit" open hidden>
+      <summary>Review an AI edit ${icon('chevron-down', 14)}</summary>
+      <label class="ai-field" for="ai-response">Paste the JSON reply</label>
+      <textarea id="ai-response" rows="3" maxlength="4096" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="ai-edit-review" id="ai-edit-review" role="status" hidden></div>
+      <div class="studio-footer ai-actions">
+        <button type="button" class="button" data-action="preview-ai-edit">Review edit</button>
+        <button type="button" class="button primary" data-action="apply-ai-edit" disabled>Apply edit</button>
+      </div>
+    </details>
   </dialog>
   ${settingsMarkup}
   ${installMarkup}

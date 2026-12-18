@@ -23,6 +23,7 @@ import { recognizeModel } from './recognize.js';
 import { annotationValue, compareScale, fingerprint, initializeHistory, recommend, recordVersion, restoreSnapshot, snapshot, toleranceEstimate, unitSuggestions, validateExport } from './preflight.js';
 import { createDownloadWatch } from './watch.js';
 import { aiProviders, readAiProvider, saveAiProvider } from './ai-providers.js';
+import { aiEditInstructions, planAiTransform } from './ai-edit.js';
 import { addMeasurement, readMeasurementHistory, renderMeasurementHistory } from './measurement-history.js';
 import { mountInstall, registerServiceWorker } from './install.js';
 
@@ -43,6 +44,7 @@ const updateOrientation = connectOrientation($('.cube-body'), $('#axis-key'));
 const handoffDialog = $('#handoff-dialog');
 const aiDialog = $('#ai-dialog');
 const aiSelector = $('#ai-provider');
+let reviewedAiEdit;
 aiSelector.value = readAiProvider();
 const settingsDialog = $('#settings-dialog');
 const unitDialog = $('#unit-dialog');
@@ -1391,15 +1393,23 @@ function renderAiProvider() {
 
 function renderAiQuestion() {
   const topic = $('#ai-topic').value;
+  const editing = topic === 'edit';
+  $('#ai-edit-request').hidden = !editing;
+  $('#ai-edit').hidden = !editing;
   const entry = files[selected] === displayed ? displayed : null;
   const printer = activePrinter(preferences);
   const printerName = preferences.printer === 'custom' ? 'Custom printer' : printer.name;
-  const lines = [aiQuestions[topic], '', `${printerName} build volume: ${dimensionsLabel(printer.dimensions, 'mm')}.`];
+  const question = editing ? $('#ai-request').value.trim() || 'Help me plan a placement or scale change.' : aiQuestions[topic];
+  const lines = [question, '', `${printerName} build volume: ${dimensionsLabel(printer.dimensions, 'mm')}.`];
   if (entry?.model) {
     lines.push(`Model format: ${entry.format}.`);
     if (entry.unit && entry.fit) {
       lines.push(`Model dimensions (X × Y × Z): ${dimensionsLabel(entry.fit.size, 'mm')}.`);
       lines.push(entry.fit.fits ? 'The current placement fits the build volume.' : 'The current placement exceeds the build volume.');
+      if (editing) {
+        lines.push(`Current X, Y, Z rotation fields (degrees): ${entry.transform.rotation.join(', ')}.`,
+          `Current X, Y, Z position (mm): ${entry.transform.position.join(', ')}. Z is the height of the lowest point.`);
+      }
     } else if (entry.model.unitless) lines.push('The unitless model’s source units still need confirmation.');
     if (entry.stats) {
       const { triangles, parts, openEdges, nonManifoldEdges, nonManifoldVertices, degenerateFaces, windingErrors, watertight } = entry.stats;
@@ -1409,7 +1419,7 @@ function renderAiQuestion() {
         watertight ? 'The preliminary mesh check found a watertight surface.' : 'The preliminary mesh check found geometry issues.');
     } else lines.push('Geometry inspection results are unavailable.');
   }
-  lines.push('', 'Keep recommendations preliminary and explain which checks I should run in the slicer.');
+  lines.push('', ...(editing ? aiEditInstructions : ['Keep recommendations preliminary and explain which checks I should run in the slicer.']));
   $('#ai-question').value = lines.join('\n');
   $('#ai-status').hidden = true;
 }
@@ -1420,13 +1430,76 @@ async function copyAiQuestion() {
   const name = aiProviders[aiSelector.value].name;
   try {
     await navigator.clipboard.writeText(question.value);
-    status.textContent = `Question copied. Paste it into ${name}.`;
+    status.textContent = `Prompt copied. Paste it into ${name}.`;
   } catch {
     question.focus();
     question.select();
-    status.textContent = 'Question selected. Use your device’s Copy command.';
+    status.textContent = 'Prompt selected. Use your device’s Copy command.';
   }
   status.hidden = false;
+}
+
+function showAiEditReview(lines = []) {
+  const review = $('#ai-edit-review');
+  review.replaceChildren(...lines.map(line => {
+    const row = document.createElement('p');
+    row.textContent = line;
+    return row;
+  }));
+  review.hidden = lines.length === 0;
+  $('[data-action="apply-ai-edit"]').disabled = !reviewedAiEdit;
+}
+
+function invalidateAiEdit() {
+  reviewedAiEdit = null;
+  showAiEditReview();
+}
+
+function reviewAiEdit() {
+  invalidateAiEdit();
+  const entry = displayed;
+  if (!entry?.unit || entry !== files[selected] || !entry.viewModel) {
+    showAiEditReview(['Open a model and confirm its source units before reviewing an edit.']);
+    return;
+  }
+  try {
+    const transform = planAiTransform($('#ai-response').value, entry.transform);
+    const printer = activePrinter(preferences);
+    const fit = modelFitWithoutViewport(entry.viewModel, transform, printer.dimensions);
+    if (!fit.size.every(Number.isFinite)) throw new Error('The proposed dimensions exceed the supported range.');
+    reviewedAiEdit = { entry, model: entry.viewModel, before: JSON.stringify(entry.transform), transform };
+    const { rotation, position, scale } = transform;
+    showAiEditReview([
+      entry.file.name,
+      `Dimensions: ${dimensionsLabel(entry.fit.size, 'mm')} → ${dimensionsLabel(fit.size, 'mm')}`,
+      `Rotation: ${rotation.map(metric).join(' / ')}°`,
+      `Position: ${dimensionsLabel(position, 'mm')}`,
+      `Uniform scale: ${metric(scale * 100)}%`,
+      fit.fits ? `Fits ${printer.name} at this placement.` : `Outside the ${printer.name} build volume.`,
+    ]);
+  } catch (error) {
+    invalidateAiEdit();
+    showAiEditReview([error.message]);
+  }
+}
+
+function applyAiEdit() {
+  const plan = reviewedAiEdit;
+  if (!plan) return;
+  const { entry, model, before, transform } = plan;
+  invalidateAiEdit();
+  if (entry !== displayed || entry !== files[selected] || entry.viewModel !== model ||
+      before !== JSON.stringify(entry.transform)) {
+    showAiEditReview(['The model changed. Review the edit again before applying it.']);
+    return;
+  }
+  entry.transform = transform;
+  syncTransformForm(entry);
+  refreshTransform(entry);
+  saveVersion(entry, 'AI placement edit');
+  $('#ai-response').value = '';
+  aiDialog.close();
+  toast('Edit applied. Use Undo to restore the previous placement.');
 }
 
 async function showRecent({ focusStar } = {}) {
@@ -1636,8 +1709,10 @@ const actions = {
   'settings-shortcuts': () => openFromSettings(() => toolbar.open('shortcuts')),
   'settings-watch': () => openFromSettings(() => openStudioDialog($('#watch-dialog'))),
   'settings-install': () => openFromSettings(() => installPanel.open()),
-  'ask-ai': () => { renderAiProvider(); renderAiQuestion(); openStudioDialog(aiDialog); },
+  'ask-ai': () => { invalidateAiEdit(); renderAiProvider(); renderAiQuestion(); openStudioDialog(aiDialog); },
   'copy-ai': copyAiQuestion,
+  'preview-ai-edit': reviewAiEdit,
+  'apply-ai-edit': applyAiEdit,
   recent: showRecent,
   tools: button => toggleTools(undefined, !button || !matchMedia('(pointer: coarse)').matches),
   'customize-tools': () => toolbar.open(),
@@ -2398,6 +2473,8 @@ fileInput.addEventListener('change', () => {
   addFiles([...fileInput.files]);
   fileInput.value = '';
 });
+$('#ai-request').addEventListener('input', renderAiQuestion);
+$('#ai-response').addEventListener('input', invalidateAiEdit);
 document.addEventListener('change', (event) => {
   const { id, value } = event.target;
   if (id === 'unit-input') chooseSourceUnit(files[selected], value);

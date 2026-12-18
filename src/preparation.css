@@ -55,10 +55,6 @@
 .settings-individual-reset .preset-row { margin-block: 0.3125rem; }
 .preview-window[data-sidebar-icons=large] .tool-sidebar .sidebar-command svg { width: 1.1875rem; height: 1.1875rem; }
 .preview-window[data-sidebar-icons=compact] .tool-sidebar .sidebar-command svg { width: 0.875rem; height: 0.875rem; }
-@media (min-width: 761px) {
-  .preview-window[data-sidebar-icons=large] .sidebar-command { min-height: 2.4375rem; }
-  .preview-window[data-sidebar-icons=compact] .sidebar-command { min-height: 1.9375rem; }
-}
 @media (max-width: 760px) {
   .prep-dock select, .settings-individual-reset select, #view-favorites-dialog input { font-size: 1rem; }
   .prep-dock .icon-button, .prep-dock .button { min-height: 2.375rem; }

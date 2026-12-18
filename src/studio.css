@@ -30,7 +30,7 @@
 .tool-sidebar[data-layout=collapsed] :is(.sidebar-scroll, .sidebar-footer) { display: none; }
 .sidebar-scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; overscroll-behavior: contain; }
 .sidebar-scroll > div { display: grid; align-content: start; gap: 0.25rem; }
-.tool-sidebar .icon-button { width: 100%; min-width: 0; min-height: 2.125rem; }
+.tool-sidebar .icon-button { width: 100%; min-width: 0; }
 .sidebar-layout, .sidebar-footer { flex: 0 0 auto; }
 .sidebar-footer { padding-block-start: 0.3125rem; border-top: 1px solid var(--ui-border); }
 .sidebar-command span { display: none; }
@@ -92,7 +92,14 @@
 }
 #ai-dialog select { min-height: 2.125rem; }
 #ai-dialog textarea { min-height: 6.25rem; max-height: 34dvh; resize: vertical; line-height: 1.5; }
+#ai-dialog #ai-request { min-height: 3.25rem; }
 .ai-actions a { text-decoration: none; }
+.ai-edit { margin-block-start: 1rem; border-top: 1px solid var(--ui-border); }
+.ai-edit > summary { min-height: 2.375rem; gap: 0.5rem; font-size: 0.8125rem; font-weight: 650; }
+.ai-edit-review { margin-block-start: 0.625rem; padding: 0.625rem; background: var(--ui-raised); border: 1px solid var(--ui-border); border-radius: 0.5rem; }
+#ai-dialog .ai-edit-review p { margin: 0; overflow-wrap: anywhere; }
+#ai-dialog .ai-edit-review p + p { margin-block-start: 0.25rem; }
+#ai-dialog .ai-edit-review p:first-child { color: var(--ui-text); font-weight: 630; }
 #install-dialog { width: min(27.5rem, calc(100% - 24px)); }
 #install-dialog .studio-footer:has(> button[hidden]) { display: none; }
 #install-dialog .studio-footer .button { min-height: 2.75rem; }
@@ -198,7 +205,6 @@ body.focus-preview .shortcut-bar { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 760px) {
   .all-tools-search input, #scale-target { font-size: 1rem; }
-  .tool-sidebar .icon-button { min-height: 2.5rem; }
   .tools-menu .all-command, .all-tools-search input { min-height: 2.625rem; }
   .all-tools-heading .icon-button { flex-basis: 2.75rem; height: 2.75rem; }
   .studio-fields select, .preset-row :is(input, select), #customize-dialog :is(select, input:not([type=range])) { font-size: 1rem; }
@@ -208,6 +214,9 @@ body.focus-preview .shortcut-bar { display: none; }
   #customize-order .icon-button { height: 2.25rem; }
   #ai-dialog :is(select, textarea) { font-size: 1rem; }
   .ai-actions :is(a, button) { min-height: 2.625rem; }
+}
+@media (pointer: coarse) {
+  .tool-sidebar:not([data-layout=expanded]) { --tool-rail-size: min(calc(var(--preview-control-size) + 0.625rem), 15cqw); }
 }
 @container preview (max-height: 18rem) {
   .all-tools-heading { position: absolute; inset: 7px 7px auto auto; padding: 0; }
