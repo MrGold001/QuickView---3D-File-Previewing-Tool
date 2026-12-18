@@ -1,0 +1,185 @@
+:root {
+  --menu-surface: #181818;
+  --menu-raised: #222222;
+  --menu-border: #3d3d3d;
+  --popover-shadow: 0 16px 42px #0007, 0 2px 6px #0004;
+  --control-surface: #333333;
+  --control-hover: #424242;
+  --control-active: #4b4b4b;
+  --control-border: #515151;
+  --control-active-border: #828282;
+  --control-text: #fafafa;
+  --control-muted: #d3d3d3;
+  --ui-surface: #1e1e1e;
+  --ui-raised: #262626;
+  --ui-border: #3d3d3d;
+  --ui-hover: #343434;
+  --ui-text: #f5f5f5;
+  --ui-muted: #c1c1c1;
+  --ui-accent: #e3e3e3;
+  --ui-accent-surface: #383838;
+  --ui-overlay: #0c0c0ca8;
+  --ui-shadow: #0008;
+  --viewport-solid: #1a1a1a;
+  --viewport-gradient: radial-gradient(ellipse 66% 55% at 51% 47%, #242424 0%, #1a1a1a 57%, #141414 100%);
+  --viewport-preview-accent: #b5b5b5;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  color: var(--ui-text);
+  background: #f3f3f3;
+  --menu-surface: #ffffff;
+  --menu-raised: #f2f2f2;
+  --menu-border: #d3d3d3;
+  --popover-shadow: 0 16px 42px #28282825, 0 2px 6px #28282814;
+  --control-surface: #f1f1f1;
+  --control-hover: #e6e6e6;
+  --control-active: #dedede;
+  --control-border: #cbcbcb;
+  --control-active-border: #9c9c9c;
+  --control-text: #242424;
+  --control-muted: #565656;
+  --handoff-surface: #e4e4e4;
+  --ui-surface: #ffffff;
+  --ui-raised: #f7f7f7;
+  --ui-border: #dddddd;
+  --ui-hover: #ededed;
+  --ui-text: #222222;
+  --ui-muted: #626262;
+  --ui-accent: #525252;
+  --ui-accent-surface: #eaeaea;
+  --ui-overlay: #34343455;
+  --ui-shadow: #2828282c;
+  --text: var(--ui-text);
+  --muted: var(--ui-muted);
+  --subtle: #6c6c6c;
+  --line: #e5e5e5;
+  --accent: var(--ui-accent);
+  --panel: var(--ui-surface);
+  --light-modal-shadow: 0 25px 85px #28282834, 0 2px 6px #2828281a;
+  --light-success: #535353;
+  --light-success-surface: #f3f3f3;
+  --light-success-border: #dfdfdf;
+  --light-warning: #5a5a5a;
+  --light-warning-surface: #f3f3f3;
+  --light-warning-border: #d8d8d8;
+  --viewport-solid: #eeeeee;
+  --viewport-gradient: radial-gradient(ellipse 70% 66% at 51% 43%, #f9f9f9 0%, #efefef 61%, #e6e6e6 100%);
+  --viewport-preview-accent: #525252;
+}
+
+:is(.settings-dialog, .handoff-dialog) {
+  color-scheme: dark;
+  --ui-surface: var(--menu-surface);
+  --ui-raised: var(--menu-raised);
+  --ui-border: var(--menu-border);
+  --ui-hover: var(--control-hover);
+  --ui-text: var(--control-text);
+  --ui-muted: var(--control-muted);
+  --ui-accent: var(--control-text);
+  --ui-accent-surface: var(--control-active);
+  --ui-shadow: #0008;
+}
+:root[data-theme='light'] :is(.settings-dialog, .handoff-dialog, .view-menu, select) { color-scheme: light; }
+:root[data-theme='light'] :is(.settings-dialog, .handoff-dialog) { --ui-shadow: #28282832; }
+
+.viewport { background: var(--viewport-gradient); }
+:root[data-background='solid'] .viewport { background: var(--viewport-solid); }
+:root[data-background='transparent'] .viewport { background: transparent; }
+
+:root[data-theme='light'] :is(button, summary, input, select):focus-visible {
+  outline-color: #6a6a6a;
+}
+
+:root[data-theme='light'] .app-header {
+  background: #f9f9f9;
+  border-bottom-color: var(--ui-border);
+}
+:root[data-theme='light'] :is(.brand-icon, .preview-file-icon, .printer-icon) {
+  background: var(--ui-accent-surface);
+  border-color: #dbdbdb;
+  color: var(--ui-accent);
+}
+:root[data-theme='light'] .scrim { background: #e2e2e2b8; }
+:root[data-theme='light'] .preview-window {
+  background: #eeeeee;
+  border-color: #cfcfcf;
+  box-shadow: var(--light-modal-shadow);
+}
+:root[data-theme='light'] :is(.preview-header, .file-tray) {
+  background: #f9f9f9;
+  border-color: var(--ui-border);
+}
+:root[data-theme='light'] :is(.preview-subtitle, .shortcut-bar, .privacy) {
+  color: var(--ui-muted);
+}
+:root[data-theme='light'] .divider { background: var(--ui-border); }
+:root[data-theme='light'] .orientation-cube {
+  --cube-front-top: #fbfbfb; --cube-front-bottom: #dedede;
+  --cube-side-top: #dddddd; --cube-side-bottom: #bfbfbf;
+  --cube-top-light: #fff; --cube-top-dark: #e7e7e7;
+  --cube-edge: #24242435; --cube-text: #333;
+  --cube-rim: #ffffffa0;
+}
+:root[data-theme='light'] .axis-key {
+  --axis-line: #5f5f5f;
+  --axis-ink: #383838;
+  --axis-outline: #f0f0f0;
+}
+:root[data-theme='light'] .inspector {
+  background: var(--ui-surface);
+  border-left-color: var(--ui-border);
+}
+:root[data-theme='light'] .inspector-footer { background: #f9f9f9; }
+:root[data-theme='light'] :is(.inspector-scroll, .file-list) { scrollbar-color: #bdbdbd transparent; }
+:root[data-theme='light'] :is(
+  .section > summary, summary > svg:last-child,
+  .info-row dt, .geometry-note, .fit-note, .printer span:not(.fit-badge),
+  .transform summary, .transform-row
+) { color: var(--ui-muted); }
+:root[data-theme='light'] :is(.info-row dd, .transform-row input) { color: var(--ui-text); }
+:root[data-theme='light'] .transform-row input {
+  background: var(--ui-raised);
+  border-color: var(--ui-border);
+}
+:root[data-theme='light'] .transform-row input[aria-invalid=true] { border-color: #6e6e6e; }
+:root[data-theme='light'] :is(.status-banner, .fit-badge.pending) {
+  background: var(--ui-raised);
+  border-color: var(--ui-border);
+  color: var(--ui-muted);
+}
+:root[data-theme='light'] :is(.status-banner.good, .fit-badge:not(.pending)) {
+  background: var(--light-success-surface);
+  border-color: var(--light-success-border);
+  color: var(--light-success);
+}
+:root[data-theme='light'] :is(.status-banner.warn, .fit-badge.warn) {
+  background: var(--light-warning-surface);
+  border-color: var(--light-warning-border);
+  color: var(--light-warning);
+}
+:root[data-theme='light'] :is(.issue-link, .transform-actions .text-button, .privacy svg) { color: var(--ui-accent); }
+
+:root[data-theme='light'] :is(.file-count, kbd) {
+  background: #ececec;
+  color: #5c5c5c;
+  border-color: #d0d0d0;
+}
+:root[data-theme='light'] .drag-overlay {
+  background: #eeeeeee8;
+  border-color: #787878;
+  color: var(--ui-accent);
+}
+:root[data-theme='light'] .drag-overlay span { color: var(--ui-muted); }
+:root[data-theme='light'] .handoff-dialog::backdrop { background: var(--ui-overlay); }
+
+:root :is(.button, .icon-button, .file-card, .tray-add, .view-menu-button, .info-row select):focus-visible,
+:root :is(.view-menu, .settings-dialog, .handoff-dialog) :is(button, input, select):focus-visible {
+  outline-color: var(--control-text);
+  outline-offset: -3px;
+}
+
+@media (max-width: 760px) {
+  :root[data-theme='light'] .inspector { box-shadow: -10px 0 24px var(--ui-shadow); }
+}

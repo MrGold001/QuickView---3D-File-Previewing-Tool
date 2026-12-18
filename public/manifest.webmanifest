@@ -1,0 +1,28 @@
+{
+  "name": "QuickLook",
+  "short_name": "QuickLook",
+  "description": "Preview and inspect 3D models locally before printing.",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#181818",
+  "file_handlers": [
+    {
+      "action": "/",
+      "launch_type": "single-client",
+      "accept": {
+        "model/stl": [".stl"],
+        "model/3mf": [".3mf"],
+        "model/obj": [".obj"],
+        "model/gltf-binary": [".glb"],
+        "model/gltf+json": [".gltf"]
+      }
+    }
+  ],
+  "icons": [
+    { "src": "/quicklook-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/quicklook-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

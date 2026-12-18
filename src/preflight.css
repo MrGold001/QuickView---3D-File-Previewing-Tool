@@ -1,0 +1,38 @@
+.preflight-field { display: flex; align-items: center; justify-content: space-between; gap: .55rem; margin-block: .6rem; font-size: .8125rem; }
+.preflight-field :is(input, select, textarea) { min-width: 0; max-width: 70%; background: var(--menu-raised); color: var(--control-text); border: 1px solid var(--menu-border); border-radius: 0.375rem; padding: 0.3125rem 0.4375rem; }
+.preflight-field textarea { flex: 1; resize: vertical; }
+.preflight-list { display: grid; gap: 0.3125rem; margin: .55rem 0; padding: 0; list-style: none; font-size: .75rem; overflow-wrap: anywhere; }
+.preflight-list li { display: flex; align-items: center; gap: .4rem; }
+.preflight-list li > :first-child { flex: 1; text-align: left; }
+.preflight-list .issue-link { text-align: left; line-height: 1.4; }
+.preflight-list .button { white-space: normal; }
+.preflight-list [aria-current] { border-color: var(--control-active-border); background: var(--control-active); }
+.preflight-list .icon-button { flex: 0 0 1.8125rem; height: 1.8125rem; }
+.preflight-list small { font-size: .6875rem; }
+.wipe-stage { position: relative; aspect-ratio: 16 / 9; max-height: 55dvh; overflow: hidden; background: var(--viewport-gradient); border: 1px solid var(--menu-border); border-radius: 0.5rem; --reveal: 50%; }
+.wipe-stage > div { position: absolute; inset: 0; }
+.wipe-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#wipe-after { pointer-events: none; clip-path: inset(0 0 0 calc(100% - var(--reveal))); background: var(--viewport-gradient); }
+.wipe-divider { pointer-events: none; position: absolute; inset: 0 auto 0 calc(100% - var(--reveal)); width: 1px; background: #ccc; }
+.wipe-label { pointer-events: none; position: absolute; top: 8px; padding: 0.25rem 0.5rem; border-radius: 0.3125rem; color: var(--control-text); background: var(--menu-surface); font-size: .75rem; }
+.wipe-label.before { left: 8px; }
+.wipe-label.after { right: 8px; }
+#wipe-slider { width: 60%; }
+.size-reference-chart { padding: .7rem; border: 1px solid var(--menu-border); border-radius: 0.4375rem; }
+.size-reference-chart p { margin: .45rem 0 .25rem; }
+.reference-bar { height: 0.8125rem; min-width: 1px; background: var(--control-muted); border-radius: 0.1875rem; }
+.reference-bar.ruler { height: 1.0625rem; background: repeating-linear-gradient(90deg, var(--control-muted) 0 9%, var(--menu-surface) 9% 10%); border-block-end: 4px solid var(--control-muted); }
+.reference-bar.card { height: 1.875rem; border-radius: 0.3125rem; background: var(--control-active); border: 1px solid var(--control-border); }
+.reference-bar.battery { border-radius: 0.25rem 0.4375rem 0.4375rem 0.25rem; background: linear-gradient(90deg, var(--control-active) 78%, var(--control-muted) 78%); }
+.file-progress { color: var(--ui-muted); font-size: .75rem; }
+.toolbar-options { border-top: 1px solid var(--menu-border); margin-top: .55rem; padding: .5rem 0 0; }
+.toolbar-options summary { font-size: .8125rem; }
+.toolbar-options .customize-add { margin-top: .4rem; }
+#workspace-name { flex: 1; min-width: 0; background: var(--menu-raised); color: var(--control-text); border: 1px solid var(--menu-border); border-radius: 0.375rem; padding: 0.3125rem 0.4375rem; }
+:root[data-theme='light'] #customize-dialog select { color-scheme: light; }
+.preflight-list > div { display: flex; align-items: center; gap: .35rem; }
+.preflight-list > div .issue-link { flex: 1; }
+#version-list, #annotation-list { max-height: 47dvh; overflow: auto; }
+@media (max-width: 760px) {
+  .preflight-field :is(input, select, textarea) { font-size: 1rem; }
+}

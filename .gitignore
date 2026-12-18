@@ -1,0 +1,25 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+*.log
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tooling and hosting configuration
+.openai/
+.wrangler/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

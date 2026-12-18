@@ -1,0 +1,19 @@
+{
+  "name": "quicklook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "vite build",
+    "postbuild": "node scripts/build-service-worker.mjs && node scripts/build-site-worker.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "three": "^0.185.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0"
+  }
+}
